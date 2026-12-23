@@ -2363,6 +2363,30 @@
       /* -----------------------------
        * Navigation
        * ----------------------------- */
+      function buildHash(page, productId) {
+        if (page === "catalog") return "#catalog";
+        if (page === "cart") return "#cart";
+        if (page === "details" && productId) return "#details/" + encodeURIComponent(productId);
+        return "#home";
+      }
+
+      function parseHash() {
+        var raw = "";
+        try {
+          raw = window.location.hash || "";
+        } catch (e) {
+          return { page: "home" };
+        }
+        var h = raw.replace(/^#\/?/, "");
+        if (h === "catalog") return { page: "catalog" };
+        if (h === "cart") return { page: "cart" };
+        if (h.indexOf("details/") === 0) {
+          var pid = decodeURIComponent(h.slice(8));
+          if (findProduct(pid)) return { page: "details", productId: pid };
+        }
+        return { page: "home" };
+      }
+
       function navigate(page, opts) {
         closeMobileMenu();
         opts = opts || {};
@@ -2386,6 +2410,17 @@
 
         if (page !== "cart") {
           state.orderReceipt = null;
+        }
+
+        if (!opts.skipHash) {
+          var nextHash = buildHash(state.page, state.selectedProductId);
+          try {
+            if (window.location.hash !== nextHash) {
+              window.location.hash = nextHash;
+            }
+          } catch (e) {
+            /* ignore hash restrictions */
+          }
         }
 
         render();
@@ -3106,7 +3141,20 @@
         if (e.key === "Escape") closeMobileMenu();
       });
 
-      render();
+      window.addEventListener("hashchange", function () {
+        var route = parseHash();
+        if (route.page === state.page && (route.page !== "details" || route.productId === state.selectedProductId)) {
+          return;
+        }
+        navigate(route.page, { productId: route.productId, skipHash: true });
+      });
+
+      var initialRoute = parseHash();
+      if (initialRoute.page !== "home") {
+        navigate(initialRoute.page, { productId: initialRoute.productId, skipHash: true });
+      } else {
+        render();
+      }
     })();
   </script>
 </body>
