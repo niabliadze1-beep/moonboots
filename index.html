@@ -1,0 +1,3113 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>თოვლნაბიჯი — იპოვე შენი მუნბუთი</title>
+  <meta name="description" content="თოვლნაბიჯი — მუნბუთების შერჩევის ონლაინ მაღაზია ქართულ ენაზე. აირჩიე სიმაღლის, ფერისა და ზომის მიხედვით." />
+  <meta property="og:title" content="თოვლნაბიჯი — იპოვე შენი მუნბუთი" />
+  <meta property="og:description" content="მუნბუთების შერჩევა სიმაღლის, ფერისა და ზომის მიხედვით. დემო მაღაზია ქართულ ენაზე." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7fafd;
+      --surface-soft: #eaf4fb;
+      --surface-soft-hover: #dbedfa;
+      --border: #d9e3ec;
+      --border-strong: #c0d0dd;
+      --text: #0e1922;
+      --text-muted: #556675;
+      --accent: #045f88;
+      --accent-hover: #034b6d;
+      --accent-soft: #e6f3fb;
+      --accent-text: #064d70;
+      --danger: #b5343f;
+      --danger-soft: #fdf0f1;
+      --success: #166549;
+      --success-soft: #ebf7f2;
+      --shadow-sm: 0 2px 10px rgba(14, 42, 62, 0.05);
+      --shadow-md: 0 10px 28px rgba(14, 42, 62, 0.08);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --container: 1120px;
+      --header-h: 72px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans Georgian", "Sylfaen", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--surface);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, select, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      height: var(--header-h);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background: var(--accent-soft);
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.18s var(--ease), transform 0.18s var(--ease);
+    }
+
+    .brand-btn:hover {
+      background: var(--surface-soft-hover);
+    }
+
+    .brand-btn:active {
+      transform: scale(0.98);
+    }
+
+    .brand-btn svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-shrink: 0;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 4px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.16s var(--ease);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.18s var(--ease);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent);
+    }
+
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-count {
+      color: var(--accent);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease);
+    }
+
+    .mobile-menu-btn:hover {
+      background: var(--surface);
+      border-color: var(--border-strong);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(14, 25, 34, 0.34);
+      opacity: 0;
+      transition: opacity 0.2s var(--ease);
+    }
+
+    .mobile-drawer.open .mobile-backdrop {
+      opacity: 1;
+    }
+
+    .mobile-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(310px, 86vw);
+      height: 100%;
+      background: #fff;
+      box-shadow: -8px 0 32px rgba(14, 42, 62, 0.14);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transform: translateX(100%);
+      transition: transform 0.22s var(--ease);
+    }
+
+    .mobile-drawer.open .mobile-panel {
+      transform: translateX(0);
+    }
+
+    .mobile-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-nav-btn {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 500;
+      text-align: left;
+      transition: background-color 0.16s var(--ease), color 0.16s var(--ease);
+    }
+
+    .mobile-nav-btn:hover,
+    .mobile-nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .mobile-nav-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      width: 100%;
+      background: var(--bg);
+    }
+
+    .page-shell {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    .page-view {
+      animation: fadeIn 0.2s var(--ease);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-view { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* Home Page */
+    .home-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-frame {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: linear-gradient(180deg, #ddeaf4 0%, #eef5fa 100%);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 36px;
+    }
+
+    .hero-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-svg-mobile {
+      display: none !important;
+    }
+
+    .home-title {
+      margin: 0 0 28px;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      text-align: center;
+      text-wrap: balance;
+      color: var(--text);
+    }
+
+    .filter-form {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .filter-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .filter-select {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 44px 12px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background-color: #fff;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 500;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+    }
+
+    .filter-select:hover {
+      border-color: var(--border-strong);
+    }
+
+    .filter-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(4, 95, 136, 0.14);
+      outline: none;
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 56px;
+      padding: 14px 48px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 0.18s var(--ease), transform 0.16s var(--ease), box-shadow 0.18s var(--ease);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 8px 20px rgba(4, 95, 136, 0.22);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .home-submit-btn {
+      min-width: 280px;
+    }
+
+    .home-match-hint {
+      margin: -10px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .home-match-hint button {
+      border: 0;
+      background: none;
+      padding: 0;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn-soft {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 20px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.16s var(--ease), color 0.16s var(--ease);
+    }
+
+    .btn-soft:hover {
+      background: var(--surface-soft-hover);
+      color: var(--accent-text);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: #fff;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    .btn-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      background: transparent;
+      padding: 4px 2px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn-text:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Catalog Page */
+    .catalog-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      color: var(--text);
+    }
+
+    .filter-summary {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .catalog-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .catalog-controls .select-wrap {
+      width: auto;
+      min-width: 155px;
+    }
+
+    .catalog-controls .filter-select {
+      min-height: 44px;
+      padding: 8px 38px 8px 16px;
+      font-size: 14px;
+    }
+
+    .catalog-controls .select-chevron {
+      right: 12px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .product-media {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #cce0ee;
+      border: 0;
+      padding: 0;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .product-media svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .product-card:hover .product-media svg {
+      transform: scale(1.03);
+    }
+
+    .product-info {
+      text-align: center;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .product-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      border: 0;
+      background: transparent;
+      padding: 0;
+    }
+
+    .product-name:hover {
+      color: var(--accent);
+    }
+
+    .product-sep {
+      display: none;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .product-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .product-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .product-card .btn-soft {
+      margin-top: auto;
+    }
+
+    .catalog-footer {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .empty-state {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 56px 24px;
+      text-align: center;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .empty-state h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 420px;
+    }
+
+    /* Details Page */
+    .details-topbar {
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .details-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .gallery-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gallery-main {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #cce0ee;
+      border: 1px solid var(--border);
+    }
+
+    .gallery-main svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gallery-angles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .angle-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
+    }
+
+    .angle-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .angle-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .angle-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .angle-thumb svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .purchase-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .detail-kicker {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: -14px;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .detail-price {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      margin-top: -10px;
+    }
+
+    .detail-desc {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #2f4252;
+      max-width: 58ch;
+    }
+
+    .option-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .option-label span {
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .color-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .color-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
+    }
+
+    .color-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .color-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    .swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(14, 25, 34, 0.22);
+      flex-shrink: 0;
+    }
+
+    .size-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .size-btn {
+      min-width: 52px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease), color 0.16s var(--ease);
+    }
+
+    .size-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .size-btn.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .size-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      text-decoration: line-through;
+      background: var(--surface);
+    }
+
+    .buy-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 42px;
+      height: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s var(--ease);
+    }
+
+    .qty-btn:hover:not(:disabled) {
+      background: var(--surface-soft);
+      color: var(--accent);
+    }
+
+    .qty-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .qty-val {
+      min-width: 32px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .buy-actions .btn-primary {
+      flex: 1;
+      min-width: 210px;
+      min-height: 52px;
+      padding: 12px 28px;
+    }
+
+    .added-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .added-notice button {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 2px 4px;
+    }
+
+    .specs-list {
+      margin: 4px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .spec-key {
+      color: var(--text-muted);
+    }
+
+    .spec-val {
+      font-weight: 600;
+      text-align: right;
+      color: var(--text);
+    }
+
+    .related-section {
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-subtitle {
+      margin: 0 0 20px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Cart Page */
+    .cart-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .cart-meta {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr) auto;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .cart-thumb {
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #cce0ee;
+      border: 0;
+      padding: 0;
+      display: block;
+    }
+
+    .cart-thumb svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cart-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .cart-item-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      border: 0;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+    }
+
+    .cart-item-name:hover {
+      color: var(--accent);
+    }
+
+    .cart-item-meta {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .cart-item-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .cart-item-controls .qty-btn {
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+    }
+
+    .btn-remove {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      background: transparent;
+      color: var(--danger);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 8px;
+      transition: background-color 0.16s var(--ease);
+    }
+
+    .btn-remove:hover {
+      background: var(--danger-soft);
+    }
+
+    .cart-item-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .cart-summary-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .summary-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .summary-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+    }
+
+    .summary-line strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-top: 6px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .summary-total span:last-child {
+      font-size: 24px;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .demo-note {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .order-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 15px;
+      color: var(--text);
+      transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+    }
+
+    .field-textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(4, 95, 136, 0.14);
+      outline: none;
+    }
+
+    .field-input.invalid {
+      border-color: var(--danger);
+    }
+
+    .field-error {
+      font-size: 13px;
+      color: var(--danger);
+      font-weight: 500;
+    }
+
+    .order-form .btn-primary {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 24px;
+      margin-top: 4px;
+    }
+
+    .receipt-card {
+      max-width: 640px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      background: #fff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .receipt-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--success-soft);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .receipt-card h2 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .receipt-card p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 48ch;
+    }
+
+    .receipt-details {
+      width: 100%;
+      margin-top: 8px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .receipt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .receipt-actions .btn-primary {
+      min-height: 48px;
+      padding: 12px 28px;
+      font-size: 15px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 80;
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--text);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(14, 25, 34, 0.24);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: transform 0.22s var(--ease), opacity 0.22s var(--ease);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px;
+    }
+
+    .footer-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links button {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .footer-links button:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .details-layout,
+      .cart-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        padding: 0 16px;
+        height: 66px;
+      }
+
+      .brand-btn {
+        font-size: 16px;
+        padding: 8px 14px;
+      }
+
+      .desktop-nav {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .page-shell {
+        padding: 22px 16px 48px;
+      }
+
+      .hero-frame {
+        margin-bottom: 24px;
+        border-radius: 18px;
+      }
+
+      .hero-svg-desktop {
+        display: none !important;
+      }
+
+      .hero-svg-mobile {
+        display: block !important;
+      }
+
+      .home-title {
+        font-size: 30px;
+        margin-bottom: 22px;
+      }
+
+      .filter-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .filter-form {
+        gap: 22px;
+      }
+
+      .home-submit-btn {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .product-info {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .product-sep {
+        display: inline;
+      }
+
+      .catalog-controls .select-wrap {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 130px;
+      }
+
+      .cart-item {
+        grid-template-columns: 78px minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .cart-thumb {
+        width: 78px;
+        height: 78px;
+      }
+
+      .cart-item-price {
+        grid-column: 2;
+        text-align: left;
+        font-size: 17px;
+      }
+
+      .gallery-angles {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .angle-btn {
+        padding: 8px 10px;
+        font-size: 13px;
+        gap: 8px;
+      }
+
+      .angle-thumb {
+        width: 40px;
+        height: 40px;
+      }
+
+      .buy-actions .btn-primary {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand-btn" data-nav="home" aria-label="თოვლნაბიჯი — მთავარი გვერდი">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="2" x2="12" y2="22" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+          <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
+          <polyline points="9 5 12 8 15 5" />
+          <polyline points="9 19 12 16 15 19" />
+          <polyline points="5 9 8 12 5 15" />
+          <polyline points="19 9 16 12 19 15" />
+        </svg>
+        <span>თოვლნაბიჯი</span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="ძირითადი ნავიგაცია">
+        <button type="button" class="nav-link" data-nav="catalog" id="nav-catalog">კატალოგი</button>
+        <button type="button" class="nav-link" data-nav="cart" id="nav-cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l1.2 12.2a1.5 1.5 0 0 1-1.5 1.65H6.3a1.5 1.5 0 0 1-1.5-1.65L6 8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span>კალათა</span>
+          <span class="nav-count" id="header-cart-count"></span>
+        </button>
+      </nav>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-label="მენიუს გახსნა" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-backdrop" id="mobile-menu-backdrop"></div>
+    <div class="mobile-panel" role="dialog" aria-modal="true" aria-label="მობილური მენიუ">
+      <div class="mobile-panel-head">
+        <span style="font-weight:700; font-size:17px; display:inline-flex; align-items:center; gap:8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#045f88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="22" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+            <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
+          </svg>
+          თოვლნაბიჯი
+        </span>
+        <button type="button" class="mobile-menu-btn" style="display:inline-flex;" id="mobile-menu-close" aria-label="მენიუს დახურვა">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <button type="button" class="mobile-nav-btn" data-nav="home" id="mnav-home">
+        <span class="mobile-nav-label">მთავარი</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-nav="catalog" id="mnav-catalog">
+        <span class="mobile-nav-label">კატალოგი</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-nav="cart" id="mnav-cart">
+        <span class="mobile-nav-label">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l1.2 12.2a1.5 1.5 0 0 1-1.5 1.65H6.3a1.5 1.5 0 0 1-1.5-1.65L6 8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          კალათა
+        </span>
+        <span class="nav-count" id="mobile-cart-count"></span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 თოვლნაბიჯი · დემო ვერსია</span>
+      <div class="footer-links">
+        <button type="button" data-nav="home">მთავარი</button>
+        <button type="button" data-nav="catalog">კატალოგი</button>
+        <button type="button" data-nav="cart">კალათა</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------
+       * Data & Color Palettes
+       * ----------------------------- */
+      var COLOR_META = {
+        white: {
+          label: "თეთრი",
+          swatch: "#f3f6f9",
+          upperTop: "#f9fbfd",
+          upperMid: "#edf2f6",
+          upperLow: "#dce4ec",
+          trim: "#d3dde6",
+          collar: "#e3eaf0",
+          soleTop: "#eef2f6",
+          soleBot: "#cfd8e1",
+          lug: "#b8c5d2",
+          lace: "#d3dde7",
+          bgTop: "#b9cfdf",
+          bgBot: "#ddeaf3",
+          shadow: "#8fa8ba",
+          highlight: "#ffffff"
+        },
+        blue: {
+          label: "ცისფერი",
+          swatch: "#b6d4e8",
+          upperTop: "#cde3f2",
+          upperMid: "#b2d0e5",
+          upperLow: "#9abdd7",
+          trim: "#8eb3cf",
+          collar: "#c5d9e8",
+          soleTop: "#b8d4e8",
+          soleBot: "#93b5ce",
+          lug: "#7ca0bc",
+          lace: "#97bad4",
+          bgTop: "#cfe2f0",
+          bgBot: "#e8f2f9",
+          shadow: "#87a9c2",
+          highlight: "#eef7fd"
+        },
+        silver: {
+          label: "ვერცხლისფერი",
+          swatch: "#cfd6dc",
+          upperTop: "#e6ebef",
+          upperMid: "#c7d0d8",
+          upperLow: "#aeb8c2",
+          trim: "#9da8b3",
+          collar: "#dce2e7",
+          soleTop: "#f1efe6",
+          soleBot: "#d9d6ca",
+          lug: "#c2beb1",
+          lace: "#e8edf1",
+          bgTop: "#b9d7ea",
+          bgBot: "#d9edf8",
+          shadow: "#8aaabf",
+          highlight: "#ffffff"
+        },
+        black: {
+          label: "შავი",
+          swatch: "#262f38",
+          upperTop: "#44505c",
+          upperMid: "#2c3640",
+          upperLow: "#1e262e",
+          trim: "#161d24",
+          collar: "#37424d",
+          soleTop: "#2f3943",
+          soleBot: "#1b2229",
+          lug: "#11161b",
+          lace: "#4e5b68",
+          bgTop: "#c4d6e3",
+          bgBot: "#e2edf4",
+          shadow: "#7c94a6",
+          highlight: "#7c8c9c"
+        },
+        beige: {
+          label: "ბეჟი",
+          swatch: "#dfd3c3",
+          upperTop: "#efe7dc",
+          upperMid: "#e1d4c3",
+          upperLow: "#cfbfa9",
+          trim: "#c1af96",
+          collar: "#f6f2eb",
+          soleTop: "#ede6dc",
+          soleBot: "#d0c2af",
+          lug: "#b7a790",
+          lace: "#cfc1ae",
+          bgTop: "#cadce8",
+          bgBot: "#e6f0f6",
+          shadow: "#98a9b5",
+          highlight: "#fffcf7"
+        },
+        blush: {
+          label: "ვარდისფერი",
+          swatch: "#ebd1d7",
+          upperTop: "#f6e4e8",
+          upperMid: "#e7cbd2",
+          upperLow: "#d6b2bc",
+          trim: "#c9a1ac",
+          collar: "#f8f4f5",
+          soleTop: "#f2eff0",
+          soleBot: "#d9d2d4",
+          lug: "#c2b8bb",
+          lace: "#f1e3e7",
+          bgTop: "#c9dceb",
+          bgBot: "#e7f1f8",
+          shadow: "#94a8b8",
+          highlight: "#fff8fa"
+        }
+      };
+
+      var HEIGHT_META = {
+        low: "დაბალი",
+        mid: "საშუალო",
+        high: "მაღალი"
+      };
+
+      var ALL_SIZES = [36, 37, 38, 39, 40, 41, 42];
+
+      var PRODUCTS = [
+        {
+          id: "gudauri-puffy",
+          name: "გუდაური პაფი",
+          price: 289,
+          height: "high",
+          colors: ["white", "blue", "black"],
+          defaultColor: "white",
+          sizes: [36, 37, 38, 39, 40],
+          temp: "−25°C-მდე",
+          material: "წყალგაუმტარი ნეილონი, თერმო-უგული",
+          sole: "მაღალი რელიეფის რეზინა",
+          desc: "მაღალყელიანი, მსუბუქი და ძალიან თბილი მუნბუთი ღრმა თოვლისთვის. ჯვარედინი თასმები კარგად აფიქსირებს ფეხს, ხოლო სქელი ძირი საიმედოდ იჭერს მოყინულ ზედაპირს."
+        },
+        {
+          id: "kazbegi-ice",
+          name: "ყაზბეგი აისი",
+          price: 325,
+          height: "mid",
+          colors: ["blue", "white", "beige"],
+          defaultColor: "blue",
+          sizes: [36, 37, 38, 39, 40, 41],
+          temp: "−22°C-მდე",
+          material: "ქარგაუმტარი მატერია, ფლისის სარჩული",
+          sole: "მოცურების საწინააღმდეგო თერმო-ძირი",
+          desc: "საშუალო სიმაღლის მოდელი ზედა მომჭერი თასმით, რომელიც არ უშვებს თოვლსა და ქარს შიგნით. იდეალურია როგორც სამთო კურორტებისთვის, ისე ქალაქის ცივი დღეებისთვის."
+        },
+        {
+          id: "bakuriani-snow",
+          name: "ბაკურიანი სნოუ",
+          price: 249,
+          height: "low",
+          colors: ["silver", "white", "blush"],
+          defaultColor: "silver",
+          sizes: [37, 38, 39, 40, 41, 42],
+          temp: "−18°C-მდე",
+          material: "მეტალიზებული წყალგაუმტარი ზედაპირი",
+          sole: "კრემისფერი სქელი რეზინის ძირი",
+          desc: "დაბალყელიანი, კომფორტული და თანამედროვე სილუეტის მუნბუთი ყოველდღიური სიარულისთვის. მსუბუქი კონსტრუქცია არ ღლის ფეხს მთელი დღის განმავლობაში."
+        },
+        {
+          id: "svaneti-night",
+          name: "სვანეთი ნაითი",
+          price: 315,
+          height: "high",
+          colors: ["black", "silver", "white"],
+          defaultColor: "black",
+          sizes: [38, 39, 40, 41, 42],
+          temp: "−28°C-მდე",
+          material: "გამაგრებული მქრქალი ნეილონი",
+          sole: "ღრმა პროტექტორის ზამთრის ძირი",
+          desc: "მკაცრი ზამთრისთვის შექმნილი მაღალყელიანი შავი მოდელი გაძლიერებული იზოლაციითა და გამძლე ძირით. პრაქტიკული არჩევანი გრძელი გასეირნებისთვის."
+        },
+        {
+          id: "borjomi-cream",
+          name: "ბორჯომი კრემი",
+          price: 269,
+          height: "mid",
+          colors: ["beige", "white", "blue"],
+          defaultColor: "beige",
+          sizes: [36, 37, 38, 39, 40],
+          temp: "−20°C-მდე",
+          material: "წყალგაუმტარი ქსოვილი, რბილი ბეწვის საყელო",
+          sole: "მყარი ორშრიანი ძირი",
+          desc: "თბილი ბეჟი ტონალობის საშუალო სიმაღლის მუნბუთი რბილი შიდა საყელოთი და მარტივი მომჭერი მექანიზმით. მარტივად ეხამება ზამთრის ქურთუკებსა და პალტოებს."
+        },
+        {
+          id: "mestia-blush",
+          name: "მესტია ბლაში",
+          price: 259,
+          height: "low",
+          colors: ["blush", "white", "silver"],
+          defaultColor: "blush",
+          sizes: [36, 37, 38, 39],
+          temp: "−18°C-მდე",
+          material: "რბილი მქრქალი ნეილონი, თბილი უგული",
+          sole: "მსუბუქი მოქნილი რეზინა",
+          desc: "ნაზი ვარდისფერი დაბალყელიანი მოდელი თეთრი ფლისის კიდითა და სქელი თბილი ძირით. მსუბუქი, მოხერხებული და გამორჩეულად კომფორტული."
+        }
+      ];
+
+      /* -----------------------------
+       * State
+       * ----------------------------- */
+      var STORAGE_KEY = "tovlnabiji_cart_v1";
+      var svgSeq = 0;
+
+      var state = {
+        page: "home", // home | catalog | details | cart
+        filters: {
+          height: "",
+          color: "",
+          size: ""
+        },
+        selectedProductId: PRODUCTS[0].id,
+        selectedColor: PRODUCTS[0].defaultColor,
+        selectedSize: PRODUCTS[0].sizes[0],
+        selectedQty: 1,
+        selectedAngle: "side", // side | front
+        justAdded: false,
+        cart: loadCart(),
+        orderReceipt: null,
+        form: {
+          fullName: "",
+          phone: "",
+          city: "თბილისი",
+          address: "",
+          note: ""
+        },
+        formErrors: {}
+      };
+
+      function loadCart() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter(function (item) {
+            return item && findProduct(item.productId) && COLOR_META[item.color] && item.qty > 0;
+          });
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCart() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
+        } catch (e) {
+          /* ignore storage errors in restricted file:// contexts */
+        }
+      }
+
+      function findProduct(id) {
+        for (var i = 0; i < PRODUCTS.length; i++) {
+          if (PRODUCTS[i].id === id) return PRODUCTS[i];
+        }
+        return null;
+      }
+
+      function getFilteredProducts() {
+        return PRODUCTS.filter(function (p) {
+          if (state.filters.height && p.height !== state.filters.height) return false;
+          if (state.filters.color && p.colors.indexOf(state.filters.color) === -1) return false;
+          if (state.filters.size && p.sizes.indexOf(Number(state.filters.size)) === -1) return false;
+          return true;
+        });
+      }
+
+      function getCartCount() {
+        var total = 0;
+        for (var i = 0; i < state.cart.length; i++) {
+          total += state.cart[i].qty;
+        }
+        return total;
+      }
+
+      function getCartSubtotal() {
+        var sum = 0;
+        for (var i = 0; i < state.cart.length; i++) {
+          var prod = findProduct(state.cart[i].productId);
+          if (prod) sum += prod.price * state.cart[i].qty;
+        }
+        return sum;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /* -----------------------------
+       * Inline SVG Generators
+       * ----------------------------- */
+      function chevronSvg() {
+        return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+      }
+
+      function arrowLeftSvg() {
+        return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>';
+      }
+
+      function renderHeroBootPair(cx, baseY, scale) {
+        var id = "hb" + (++svgSeq);
+        function singleBoot(ox, flip) {
+          var tr = flip ? "translate(" + (ox + 106) + " 0) scale(-1 1)" : "translate(" + ox + " 0)";
+          return '' +
+            '<g transform="' + tr + '">' +
+              /* Contact shadow */
+              '<ellipse cx="53" cy="212" rx="54" ry="12" fill="#b4cbd9" opacity="0.55"/>' +
+              /* Outer chunky lug sole */
+              '<path d="M9 175 C7 190 7 204 18 209 C34 214 78 214 96 208 C105 203 107 190 103 176 Z" fill="url(#' + id + '-sole)"/>' +
+              /* Sole lugs */
+              '<path d="M16 204 h10 v6 h-10 z M33 206 h12 v6 h-12 z M53 206 h12 v6 h-12 z M73 205 h11 v6 h-11 z M90 202 h8 v6 h-8 z" fill="#b9cbd8" opacity="0.9"/>' +
+              '<path d="M10 177 C28 183 78 183 102 176" stroke="#d5e1ea" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+              /* Shaft background cuff */
+              '<path d="M19 36 C19 18 89 18 89 36 L94 140 L14 140 Z" fill="url(#' + id + '-shaft)"/>' +
+              /* Quilted horizontal puffs */
+              '<path d="M19 56 Q54 64 90 56" stroke="#cddbe6" stroke-width="2" fill="none"/>' +
+              '<path d="M18 88 Q54 96 91 88" stroke="#cddbe6" stroke-width="2" fill="none"/>' +
+              '<path d="M17 120 Q54 128 92 120" stroke="#cddbe6" stroke-width="2" fill="none"/>' +
+              /* Soft sheen on left edge */
+              '<path d="M26 42 C24 85 24 115 24 140" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.55"/>' +
+              /* Ice-blue lower mudguard */
+              '<path d="M10 166 C12 135 28 126 55 126 C81 126 98 137 102 167 C103 176 96 180 86 181 C60 183 32 183 16 179 C10 177 9 172 10 166 Z" fill="url(#' + id + '-mud)"/>' +
+              /* White puffy vamp dome */
+              '<path d="M19 152 C22 130 37 122 54 122 C72 122 86 131 90 154 C74 162 34 162 19 152 Z" fill="url(#' + id + '-vamp)"/>' +
+              '<path d="M24 144 Q54 152 84 144" stroke="#d1dde7" stroke-width="1.6" fill="none"/>' +
+              /* Mudguard specular ridge */
+              '<path d="M18 164 C35 170 76 170 95 163" stroke="#d6e9f5" stroke-width="2" fill="none" opacity="0.7"/>' +
+              /* Top fleece collar */
+              '<ellipse cx="54" cy="30" rx="36" ry="12" fill="#e5edf3" stroke="#cedbe5" stroke-width="1.5"/>' +
+              '<ellipse cx="54" cy="29" rx="28" ry="7" fill="#c7d6e2"/>' +
+              /* Toggle drawstring */
+              '<path d="M40 31 C38 42 42 50 47 52" stroke="#7aa8c9" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+              '<rect x="43" y="49" width="8" height="10" rx="3" fill="#8bb7d6"/>' +
+              /* Velcro ankle straps */
+              '<rect x="13" y="72" width="82" height="16" rx="8" fill="url(#' + id + '-strap)" stroke="#c9d7e3" stroke-width="1.2"/>' +
+              '<rect x="20" y="128" width="69" height="11" rx="5.5" fill="url(#' + id + '-blue-strap)" stroke="#88b0cd" stroke-width="1"/>' +
+              /* White criss-cross laces */
+              '<path d="M27 92 L81 112 M81 92 L27 112 M25 112 L83 128 M83 112 L25 128" stroke="#f7fbfe" stroke-width="3" stroke-linecap="round"/>' +
+              '<path d="M27 92 L81 112 M81 92 L27 112" stroke="#c7d6e2" stroke-width="0.9" stroke-linecap="round" opacity="0.8"/>' +
+            '</g>';
+        }
+        return '' +
+          '<defs>' +
+            '<linearGradient id="' + id + '-shaft" x1="0" y1="0" x2="1" y2="0">' +
+              '<stop offset="0%" stop-color="#dfe8f0"/>' +
+              '<stop offset="35%" stop-color="#fafcfe"/>' +
+              '<stop offset="72%" stop-color="#edf2f7"/>' +
+              '<stop offset="100%" stop-color="#cbd7e3"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + id + '-vamp" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#ffffff"/>' +
+              '<stop offset="100%" stop-color="#dbe6ef"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + id + '-mud" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#b4d2e8"/>' +
+              '<stop offset="100%" stop-color="#87b2d1"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + id + '-sole" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#f3f7fa"/>' +
+              '<stop offset="100%" stop-color="#d2dde6"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + id + '-strap" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#fbfdfe"/>' +
+              '<stop offset="100%" stop-color="#e3ebf2"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + id + '-blue-strap" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#bdd9ec"/>' +
+              '<stop offset="100%" stop-color="#98bdd8"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<g transform="translate(' + cx + ' ' + baseY + ') scale(' + scale + ')">' +
+            singleBoot(-122, false) +
+            singleBoot(14, true) +
+          '</g>';
+      }
+
+      function renderHeroSvgDesktop() {
+        var id = "hd" + (++svgSeq);
+        return '' +
+          '<svg class="hero-svg-desktop" viewBox="0 0 1120 410" role="img" aria-label="თეთრი და ცისფერი მუნბუთები თოვლიან მთებში">' +
+            '<defs>' +
+              '<linearGradient id="' + id + '-sky" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="#cddce7"/>' +
+                '<stop offset="52%" stop-color="#e9f1f7"/>' +
+                '<stop offset="100%" stop-color="#f6f9fc"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="' + id + '-snow" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="#e5eef4"/>' +
+                '<stop offset="45%" stop-color="#f3f8fb"/>' +
+                '<stop offset="100%" stop-color="#e1eaf1"/>' +
+              '</linearGradient>' +
+              '<radialGradient id="' + id + '-glow" cx="28%" cy="22%" r="48%">' +
+                '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>' +
+                '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>' +
+              '</radialGradient>' +
+              '<filter id="' + id + '-blur" x="-10%" y="-10%" width="120%" height="120%">' +
+                '<feGaussianBlur stdDeviation="4"/>' +
+              '</filter>' +
+            '</defs>' +
+            '<rect width="1120" height="410" fill="url(#' + id + '-sky)"/>' +
+            '<rect width="1120" height="410" fill="url(#' + id + '-glow)"/>' +
+            /* Distant alpine peaks */
+            '<g opacity="0.72" filter="url(#' + id + '-blur)">' +
+              '<path d="M-20 265 L140 120 L270 215 L440 85 L620 205 L780 95 L960 190 L1140 70 L1140 310 L-20 310 Z" fill="#b7c8d6"/>' +
+              '<path d="M440 85 L520 140 L465 155 L425 135 Z M780 95 L845 142 L795 156 L745 138 Z M140 120 L195 162 L150 170 Z" fill="#f7fafc" opacity="0.9"/>' +
+            '</g>' +
+            /* Soft blurred pines left & right */
+            '<g filter="url(#' + id + '-blur)" opacity="0.45" fill="#7d98ac">' +
+              '<polygon points="70,80 18,240 122,240"/>' +
+              '<polygon points="70,130 8,275 132,275"/>' +
+              '<polygon points="155,140 112,265 198,265"/>' +
+              '<polygon points="1030,65 965,245 1095,245"/>' +
+              '<polygon points="955,120 905,260 1005,260"/>' +
+            '</g>' +
+            /* Snow bank layers */
+            '<path d="M0 245 Q280 215 560 242 T1120 228 L1120 410 L0 410 Z" fill="#dce7f0"/>' +
+            '<path d="M0 268 Q320 242 640 270 T1120 256 L1120 410 L0 410 Z" fill="url(#' + id + '-snow)"/>' +
+            '<path d="M0 326 Q260 302 560 330 T1120 316 L1120 410 L0 410 Z" fill="#eaf1f6" opacity="0.78"/>' +
+            /* Hero moon boot pair */
+            renderHeroBootPair(560, 56, 1.34) +
+            /* Snow drift in front of sole edges */
+            '<path d="M180 374 Q390 342 565 362 Q760 380 960 344 L1120 364 L1120 410 L0 410 L0 362 Z" fill="#f2f6fa" opacity="0.88"/>' +
+            /* Subtle sparkling snowflakes */
+            '<g fill="#ffffff" opacity="0.85">' +
+              '<circle cx="145" cy="92" r="2.6"/><circle cx="235" cy="176" r="1.9"/>' +
+              '<circle cx="315" cy="68" r="2.2"/><circle cx="790" cy="112" r="2.4"/>' +
+              '<circle cx="885" cy="70" r="2.0"/><circle cx="980" cy="168" r="2.5"/>' +
+              '<circle cx="670" cy="54" r="1.8"/><circle cx="485" cy="40" r="2.1"/>' +
+              '<circle cx="265" cy="318" r="2.2"/><circle cx="835" cy="310" r="2.4"/>' +
+            '</g>' +
+          '</svg>';
+      }
+
+      function renderHeroSvgMobile() {
+        var id = "hm" + (++svgSeq);
+        return '' +
+          '<svg class="hero-svg-mobile" viewBox="0 0 560 440" role="img" aria-label="თეთრი და ცისფერი მუნბუთები თოვლიან ტყეში">' +
+            '<defs>' +
+              '<linearGradient id="' + id + '-sky" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="#c4d6e4"/>' +
+                '<stop offset="55%" stop-color="#e8f1f8"/>' +
+                '<stop offset="100%" stop-color="#f7fafd"/>' +
+              '</linearGradient>' +
+              '<radialGradient id="' + id + '-sun" cx="25%" cy="18%" r="55%">' +
+                '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>' +
+                '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>' +
+              '</radialGradient>' +
+              '<filter id="' + id + '-blur" x="-12%" y="-12%" width="124%" height="124%">' +
+                '<feGaussianBlur stdDeviation="4.5"/>' +
+              '</filter>' +
+            '</defs>' +
+            '<rect width="560" height="440" fill="url(#' + id + '-sky)"/>' +
+            '<rect width="560" height="440" fill="url(#' + id + '-sun)"/>' +
+            /* Distant peaks */
+            '<path d="M-20 265 L120 138 L245 220 L380 128 L580 235 L580 310 L-20 310 Z" fill="#b7cad8" opacity="0.6" filter="url(#' + id + '-blur)"/>' +
+            /* Snowy pines framing both sides */
+            '<g filter="url(#' + id + '-blur)" opacity="0.7">' +
+              '<polygon points="62,60 4,225 120,225" fill="#6f8da1"/>' +
+              '<polygon points="62,115 -10,275 134,275" fill="#819fb2"/>' +
+              '<polygon points="132,140 86,265 178,265" fill="#9eb8c8"/>' +
+              '<polygon points="498,54 434,230 562,230" fill="#5e7f93"/>' +
+              '<polygon points="498,118 420,280 576,280" fill="#7796a8"/>' +
+              '<polygon points="424,142 376,265 472,265" fill="#98b4c5"/>' +
+            '</g>' +
+            /* Snow slope */
+            '<path d="M0 265 Q180 245 280 258 T560 252 L560 440 L0 440 Z" fill="#e6eff6"/>' +
+            '<path d="M0 308 Q200 286 350 304 T560 295 L560 440 L0 440 Z" fill="#f3f8fb"/>' +
+            /* Centered pair of white & blue moon boots */
+            renderHeroBootPair(280, 92, 1.32) +
+            /* Front snow dusting */
+            '<path d="M0 374 Q140 352 280 368 T560 354 L560 440 L0 440 Z" fill="#eef4f9" opacity="0.75"/>' +
+            /* Snowflakes */
+            '<g fill="#ffffff" opacity="0.88">' +
+              '<circle cx="95" cy="96" r="2.8"/><circle cx="195" cy="70" r="2.0"/>' +
+              '<circle cx="348" cy="60" r="2.4"/><circle cx="458" cy="108" r="2.6"/>' +
+              '<circle cx="282" cy="36" r="1.9"/><circle cx="135" cy="340" r="2.3"/>' +
+              '<circle cx="430" cy="336" r="2.5"/>' +
+            '</g>' +
+          '</svg>';
+      }
+
+      /* Side-profile sculpted moon boot SVG (matching Screenshot 2 aesthetic) */
+      function renderSideBootSvg(product, colorKey) {
+        var c = COLOR_META[colorKey] || COLOR_META[product.defaultColor] || COLOR_META.white;
+        var id = "bs" + (++svgSeq);
+        var h = product.height;
+
+        var shaftTopY = h === "high" ? 56 : (h === "mid" ? 118 : 172);
+        var collarRy = h === "high" ? 11 : (h === "mid" ? 12 : 10);
+        var shaftWidthL = h === "high" ? 112 : (h === "mid" ? 110 : 108);
+        var shaftWidthR = h === "high" ? 214 : (h === "mid" ? 216 : 210);
+        var cx = (shaftWidthL + shaftWidthR) / 2;
+        var rx = (shaftWidthR - shaftWidthL) / 2;
+
+        var puffs = "";
+        if (h === "high") {
+          puffs = '' +
+            '<path d="M111 98 Q162 108 214 96" stroke="' + c.trim + '" stroke-width="2.4" fill="none"/>' +
+            '<path d="M112 100 Q162 110 213 98" stroke="' + c.highlight + '" stroke-width="1.3" fill="none" opacity="0.45"/>' +
+            '<path d="M110 140 Q162 151 215 139" stroke="' + c.trim + '" stroke-width="2.4" fill="none"/>' +
+            '<path d="M111 142 Q162 153 214 141" stroke="' + c.highlight + '" stroke-width="1.3" fill="none" opacity="0.45"/>' +
+            '<path d="M111 182 Q162 193 216 180" stroke="' + c.trim + '" stroke-width="2.4" fill="none"/>' +
+            '<path d="M112 184 Q162 195 215 182" stroke="' + c.highlight + '" stroke-width="1.3" fill="none" opacity="0.45"/>' +
+            '<path d="M114 222 Q165 234 218 220" stroke="' + c.trim + '" stroke-width="2.2" fill="none"/>';
+        } else if (h === "mid") {
+          puffs = '' +
+            '<path d="M110 162 Q163 172 216 160" stroke="' + c.trim + '" stroke-width="2.5" fill="none"/>' +
+            '<path d="M111 164 Q163 174 215 162" stroke="' + c.highlight + '" stroke-width="1.4" fill="none" opacity="0.48"/>' +
+            '<path d="M111 206 Q165 217 217 204" stroke="' + c.trim + '" stroke-width="2.5" fill="none"/>' +
+            '<path d="M112 208 Q165 219 216 206" stroke="' + c.highlight + '" stroke-width="1.4" fill="none" opacity="0.48"/>' +
+            '<path d="M128 245 Q176 254 222 238" stroke="' + c.trim + '" stroke-width="2.2" fill="none"/>';
+        } else {
+          puffs = '' +
+            '<path d="M111 204 Q160 214 211 202" stroke="' + c.trim + '" stroke-width="2.5" fill="none"/>' +
+            '<path d="M112 206 Q160 216 210 204" stroke="' + c.highlight + '" stroke-width="1.5" fill="none" opacity="0.5"/>' +
+            '<path d="M124 236 Q168 246 216 232" stroke="' + c.trim + '" stroke-width="2.3" fill="none"/>';
+        }
+
+        var fastening = "";
+        if (h === "high") {
+          /* Criss-cross laces + vertical bow (matching Gudauri Puffy) */
+          fastening = '' +
+            '<g fill="none" stroke="' + c.lace + '" stroke-width="2.6" stroke-linecap="round">' +
+              '<path d="M188 106 L216 128 L186 148 L218 170 L184 190 L220 212 L196 234 L248 250"/>' +
+              '<path d="M214 106 L186 126 L216 148 L184 170 L218 190 L188 214 L236 238"/>' +
+            '</g>' +
+            '<g fill="' + c.highlight + '" opacity="0.7">' +
+              '<circle cx="188" cy="106" r="2.6"/><circle cx="186" cy="148" r="2.6"/>' +
+              '<circle cx="184" cy="190" r="2.6"/><circle cx="196" cy="234" r="2.6"/>' +
+            '</g>' +
+            /* Hanging drawstring bow near top right */
+            '<path d="M206 72 C226 68 232 90 218 112" stroke="' + c.lace + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+            '<path d="M208 72 C220 96 216 126 226 146" stroke="' + c.lace + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+            '<rect x="200" y="62" width="12" height="14" rx="4" fill="' + c.upperTop + '" stroke="' + c.trim + '" stroke-width="1.4"/>';
+        } else if (h === "mid") {
+          /* Toggle drawstring (matching Kazbegi Ice) */
+          fastening = '' +
+            '<path d="M108 134 C94 140 94 156 102 170" stroke="' + c.trim + '" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+            '<path d="M216 130 C236 132 246 142 238 158 C234 166 236 176 244 186" stroke="' + c.lace + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>' +
+            '<rect x="228" y="148" width="12" height="14" rx="4" fill="' + c.upperLow + '" stroke="' + c.trim + '" stroke-width="1.4"/>' +
+            '<rect x="240" y="182" width="12" height="14" rx="4" transform="rotate(-18 246 189)" fill="' + c.upperLow + '" stroke="' + c.trim + '" stroke-width="1.3"/>';
+        } else {
+          /* Metallic lace-up ankle boot (matching Bakuriani Snow) */
+          fastening = '' +
+            '<g fill="none" stroke="' + c.lace + '" stroke-width="3.2" stroke-linecap="round">' +
+              '<path d="M180 184 L212 198"/>' +
+              '<path d="M210 184 L182 200"/>' +
+              '<path d="M188 202 L222 216"/>' +
+              '<path d="M218 202 L192 218"/>' +
+              '<path d="M198 220 L236 234"/>' +
+              '<path d="M228 218 L206 236"/>' +
+            '</g>' +
+            /* Tied bow on top */
+            '<path d="M198 184 C174 166 168 188 190 190 C216 164 232 184 206 190" fill="none" stroke="' + c.lace + '" stroke-width="3" stroke-linecap="round"/>' +
+            '<path d="M198 186 C192 204 190 218 184 226 M202 186 C214 202 224 214 230 220" fill="none" stroke="' + c.lace + '" stroke-width="2.6" stroke-linecap="round"/>' +
+            '<g fill="#7c8791" opacity="0.65">' +
+              '<circle cx="179" cy="184" r="2.8"/><circle cx="187" cy="202" r="2.8"/><circle cx="197" cy="220" r="2.8"/>' +
+            '</g>';
+        }
+
+        return '' +
+          '<svg viewBox="0 0 360 360" role="img" aria-label="' + escapeHtml(product.name) + ' — ' + escapeHtml(c.label) + '">' +
+            '<defs>' +
+              '<linearGradient id="' + id + '-bg" x1="0" y1="0" x2="0.4" y2="1">' +
+                '<stop offset="0%" stop-color="' + c.bgTop + '"/>' +
+                '<stop offset="100%" stop-color="' + c.bgBot + '"/>' +
+              '</linearGradient>' +
+              '<radialGradient id="' + id + '-spot" cx="46%" cy="32%" r="58%">' +
+                '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.48"/>' +
+                '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>' +
+              '</radialGradient>' +
+              '<linearGradient id="' + id + '-upper" x1="0" y1="0" x2="1" y2="0.25">' +
+                '<stop offset="0%" stop-color="' + c.upperLow + '"/>' +
+                '<stop offset="30%" stop-color="' + c.upperTop + '"/>' +
+                '<stop offset="68%" stop-color="' + c.upperMid + '"/>' +
+                '<stop offset="100%" stop-color="' + c.upperLow + '"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="' + id + '-foot" x1="0" y1="0" x2="0.8" y2="1">' +
+                '<stop offset="0%" stop-color="' + c.upperTop + '"/>' +
+                '<stop offset="55%" stop-color="' + c.upperMid + '"/>' +
+                '<stop offset="100%" stop-color="' + c.upperLow + '"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="' + id + '-sole" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="' + c.soleTop + '"/>' +
+                '<stop offset="100%" stop-color="' + c.soleBot + '"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            /* Studio Backdrop */
+            '<rect width="360" height="360" fill="url(#' + id + '-bg)"/>' +
+            '<rect width="360" height="360" fill="url(#' + id + '-spot)"/>' +
+            /* Floor plane line */
+            '<rect x="0" y="256" width="360" height="104" fill="#ffffff" opacity="0.2"/>' +
+            /* Contact shadow */
+            '<ellipse cx="186" cy="306" rx="108" ry="18" fill="' + c.shadow + '" opacity="0.45"/>' +
+            '<ellipse cx="182" cy="302" rx="92" ry="10" fill="' + c.shadow + '" opacity="0.32"/>' +
+            /* Boot silhouette */
+            '<g transform="translate(0 2)">' +
+              /* Chunky sculpted lug sole */
+              '<path d="M98 258 C94 276 96 290 112 296 L156 300 C172 301 182 295 198 296 L256 302 C276 303 288 293 288 278 C288 269 282 262 272 259 Z" fill="url(#' + id + '-sole)" stroke="' + c.lug + '" stroke-width="1"/>' +
+              /* Tread lugs */
+              '<path d="M107 291 h12 v7 h-12 z M126 293 h14 v7 h-14 z M148 294 h12 v7 h-12 z M198 293 h12 v7 h-12 z M218 294 h14 v8 h-14 z M240 296 h14 v7 h-14 z M262 294 h12 v7 h-12 z" fill="' + c.lug + '" opacity="0.88"/>' +
+              /* Midsole bevel line */
+              '<path d="M100 269 C130 278 164 282 188 279 C220 275 256 286 285 276" fill="none" stroke="' + c.highlight + '" stroke-width="2" opacity="0.5"/>' +
+              /* Shaft */
+              '<path d="M' + shaftWidthL + ' ' + shaftTopY + ' L' + shaftWidthR + ' ' + shaftTopY + ' L218 228 L108 232 Z" fill="url(#' + id + '-upper)" stroke="' + c.trim + '" stroke-width="1.2"/>' +
+              /* Foot / vamp extending right */
+              '<path d="M108 226 C100 236 96 250 102 262 C118 272 188 274 268 266 C284 263 286 248 274 236 C258 220 236 212 214 206 L112 208 Z" fill="url(#' + id + '-foot)" stroke="' + c.trim + '" stroke-width="1.2"/>' +
+              /* Toe bumper cap */
+              '<path d="M236 266 C258 267 279 262 284 252 C286 246 280 238 272 238 C258 242 246 254 236 266 Z" fill="' + c.soleTop + '" opacity="0.55"/>' +
+              /* Heel counter stitch */
+              '<path d="M106 232 C122 230 132 246 130 268" fill="none" stroke="' + c.trim + '" stroke-width="1.6"/>' +
+              /* Specular vertical sheen */
+              '<path d="M132 ' + (shaftTopY + 14) + ' C128 ' + (shaftTopY + 60) + ' 128 200 136 226" fill="none" stroke="' + c.highlight + '" stroke-width="12" stroke-linecap="round" opacity="0.32"/>' +
+              /* Padded seam curves */
+              puffs +
+              /* Open top collar */
+              '<ellipse cx="' + cx + '" cy="' + shaftTopY + '" rx="' + rx + '" ry="' + collarRy + '" fill="' + c.collar + '" stroke="' + c.trim + '" stroke-width="1.6"/>' +
+              '<ellipse cx="' + cx + '" cy="' + (shaftTopY + 1) + '" rx="' + (rx - 10) + '" ry="' + (collarRy - 4) + '" fill="' + c.upperLow + '" opacity="0.72"/>' +
+              /* Laces / toggle */
+              fastening +
+            '</g>' +
+          '</svg>';
+      }
+
+      /* Front-facing pair SVG for product detail alternate angle */
+      function renderFrontPairSvg(product, colorKey) {
+        var c = COLOR_META[colorKey] || COLOR_META[product.defaultColor] || COLOR_META.white;
+        var id = "bf" + (++svgSeq);
+        var h = product.height;
+        var topY = h === "high" ? 36 : (h === "mid" ? 86 : 126);
+
+        function oneFrontBoot(ox, flip) {
+          var tr = flip ? "translate(" + (ox + 102) + " 0) scale(-1 1)" : "translate(" + ox + " 0)";
+          var seamYs = h === "high" ? [76, 114, 152] : (h === "mid" ? [122, 156] : [156]);
+          var seams = seamYs.map(function (sy) {
+            return '<path d="M16 ' + sy + ' Q51 ' + (sy + 8) + ' 86 ' + sy + '" stroke="' + c.trim + '" stroke-width="2" fill="none"/>';
+          }).join("");
+
+          return '' +
+            '<g transform="' + tr + '">' +
+              '<ellipse cx="51" cy="240" rx="48" ry="11" fill="' + c.shadow + '" opacity="0.4"/>' +
+              /* Sole */
+              '<path d="M8 202 C6 220 8 232 20 237 C38 242 66 242 84 237 C96 232 98 220 94 202 Z" fill="url(#' + id + '-sole)" stroke="' + c.lug + '" stroke-width="1"/>' +
+              '<path d="M16 232 h10 v7 h-10 z M33 234 h12 v7 h-12 z M52 234 h12 v7 h-12 z M70 233 h11 v7 h-11 z" fill="' + c.lug + '" opacity="0.85"/>' +
+              /* Shaft */
+              '<path d="M16 ' + topY + ' L86 ' + topY + ' L90 190 L12 190 Z" fill="url(#' + id + '-upper)" stroke="' + c.trim + '" stroke-width="1.2"/>' +
+              seams +
+              /* Vamp dome */
+              '<path d="M9 196 C12 168 30 156 51 156 C72 156 90 168 93 196 C94 206 86 210 74 211 C58 213 44 213 28 211 C16 210 8 206 9 196 Z" fill="url(#' + id + '-upper)" stroke="' + c.trim + '" stroke-width="1.2"/>' +
+              '<path d="M18 188 Q51 196 84 188" stroke="' + c.highlight + '" stroke-width="1.8" fill="none" opacity="0.5"/>' +
+              /* Collar */
+              '<ellipse cx="51" cy="' + topY + '" rx="35" ry="11" fill="' + c.collar + '" stroke="' + c.trim + '" stroke-width="1.4"/>' +
+              '<ellipse cx="51" cy="' + (topY + 1) + '" rx="26" ry="6" fill="' + c.upperLow + '" opacity="0.68"/>' +
+              /* Criss-cross lace accent */
+              '<path d="M28 ' + (topY + 26) + ' L74 ' + (topY + 42) + ' M74 ' + (topY + 26) + ' L28 ' + (topY + 42) + '" stroke="' + c.lace + '" stroke-width="2.6" stroke-linecap="round"/>' +
+            '</g>';
+        }
+
+        return '' +
+          '<svg viewBox="0 0 360 360" role="img" aria-label="' + escapeHtml(product.name) + ' — წყვილი წინიდან">' +
+            '<defs>' +
+              '<linearGradient id="' + id + '-bg" x1="0" y1="0" x2="0.4" y2="1">' +
+                '<stop offset="0%" stop-color="' + c.bgTop + '"/>' +
+                '<stop offset="100%" stop-color="' + c.bgBot + '"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="' + id + '-upper" x1="0" y1="0" x2="1" y2="0">' +
+                '<stop offset="0%" stop-color="' + c.upperLow + '"/>' +
+                '<stop offset="35%" stop-color="' + c.upperTop + '"/>' +
+                '<stop offset="70%" stop-color="' + c.upperMid + '"/>' +
+                '<stop offset="100%" stop-color="' + c.upperLow + '"/>' +
+              '</linearGradient>' +
+              '<linearGradient id="' + id + '-sole" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="' + c.soleTop + '"/>' +
+                '<stop offset="100%" stop-color="' + c.soleBot + '"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            '<rect width="360" height="360" fill="url(#' + id + '-bg)"/>' +
+            '<rect x="0" y="256" width="360" height="104" fill="#ffffff" opacity="0.22"/>' +
+            '<g transform="translate(66 56)">' +
+              oneFrontBoot(0, false) +
+              oneFrontBoot(124, true) +
+            '</g>' +
+          '</svg>';
+      }
+
+      /* -----------------------------
+       * Toast & Drawer Helpers
+       * ----------------------------- */
+      var toastTimer = null;
+      function showToast(message) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2400);
+      }
+
+      function openMobileMenu() {
+        var drawer = document.getElementById("mobile-drawer");
+        var btn = document.getElementById("mobile-menu-open");
+        if (!drawer || !btn) return;
+        drawer.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+        btn.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeMobileMenu() {
+        var drawer = document.getElementById("mobile-drawer");
+        var btn = document.getElementById("mobile-menu-open");
+        if (!drawer || !btn) return;
+        drawer.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+        btn.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+
+      /* -----------------------------
+       * Navigation
+       * ----------------------------- */
+      function navigate(page, opts) {
+        closeMobileMenu();
+        opts = opts || {};
+        state.page = page;
+        state.justAdded = false;
+
+        if (page === "details" && opts.productId) {
+          var p = findProduct(opts.productId);
+          if (p) {
+            state.selectedProductId = p.id;
+            state.selectedColor = (state.filters.color && p.colors.indexOf(state.filters.color) !== -1)
+              ? state.filters.color
+              : p.defaultColor;
+            state.selectedSize = (state.filters.size && p.sizes.indexOf(Number(state.filters.size)) !== -1)
+              ? Number(state.filters.size)
+              : p.sizes[0];
+            state.selectedQty = 1;
+            state.selectedAngle = "side";
+          }
+        }
+
+        if (page !== "cart") {
+          state.orderReceipt = null;
+        }
+
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function updateHeader() {
+        var count = getCartCount();
+        var countText = count > 0 ? "(" + count + ")" : "";
+        var deskCount = document.getElementById("header-cart-count");
+        var mobCount = document.getElementById("mobile-cart-count");
+        if (deskCount) deskCount.textContent = countText;
+        if (mobCount) mobCount.textContent = countText;
+
+        var navCat = document.getElementById("nav-catalog");
+        var navCart = document.getElementById("nav-cart");
+        var mHome = document.getElementById("mnav-home");
+        var mCat = document.getElementById("mnav-catalog");
+        var mCart = document.getElementById("mnav-cart");
+
+        if (navCat) navCat.classList.toggle("active", state.page === "catalog" || state.page === "details");
+        if (navCart) navCart.classList.toggle("active", state.page === "cart");
+        if (mHome) mHome.classList.toggle("active", state.page === "home");
+        if (mCat) mCat.classList.toggle("active", state.page === "catalog" || state.page === "details");
+        if (mCart) mCart.classList.toggle("active", state.page === "cart");
+      }
+
+      /* -----------------------------
+       * Page Renderers
+       * ----------------------------- */
+      function buildFilterOptionsHtml(field) {
+        if (field === "height") {
+          return '' +
+            '<option value="">სიმაღლე</option>' +
+            '<option value="low"' + (state.filters.height === "low" ? " selected" : "") + '>დაბალი</option>' +
+            '<option value="mid"' + (state.filters.height === "mid" ? " selected" : "") + '>საშუალო</option>' +
+            '<option value="high"' + (state.filters.height === "high" ? " selected" : "") + '>მაღალი</option>';
+        }
+        if (field === "color") {
+          var opts = '<option value="">ფერი</option>';
+          Object.keys(COLOR_META).forEach(function (k) {
+            opts += '<option value="' + k + '"' + (state.filters.color === k ? " selected" : "") + '>' + COLOR_META[k].label + '</option>';
+          });
+          return opts;
+        }
+        var sOpts = '<option value="">ზომა</option>';
+        ALL_SIZES.forEach(function (sz) {
+          sOpts += '<option value="' + sz + '"' + (String(state.filters.size) === String(sz) ? " selected" : "") + '>' + sz + '</option>';
+        });
+        return sOpts;
+      }
+
+      function renderHomePage() {
+        var matches = getFilteredProducts().length;
+        var hasFilter = Boolean(state.filters.height || state.filters.color || state.filters.size);
+        var hintHtml = hasFilter
+          ? '<p class="home-match-hint">შერჩევით მოიძებნა <strong>' + matches + '</strong> მოდელი · <button type="button" id="home-reset-filters">გასუფთავება</button></p>'
+          : "";
+
+        return '' +
+          '<section class="page-shell page-view" aria-labelledby="home-heading">' +
+            '<div class="home-wrap">' +
+              '<div class="hero-frame">' +
+                renderHeroSvgDesktop() +
+                renderHeroSvgMobile() +
+              '</div>' +
+              '<h1 class="home-title" id="home-heading">იპოვე შენი მუნბუთი</h1>' +
+              '<form class="filter-form" id="home-filter-form">' +
+                '<div class="filter-row">' +
+                  '<div class="select-wrap">' +
+                    '<label for="filter-height" class="sr-only">სიმაღლე</label>' +
+                    '<select id="filter-height" class="filter-select" data-filter="height">' + buildFilterOptionsHtml("height") + '</select>' +
+                    '<span class="select-chevron">' + chevronSvg() + '</span>' +
+                  '</div>' +
+                  '<div class="select-wrap">' +
+                    '<label for="filter-color" class="sr-only">ფერი</label>' +
+                    '<select id="filter-color" class="filter-select" data-filter="color">' + buildFilterOptionsHtml("color") + '</select>' +
+                    '<span class="select-chevron">' + chevronSvg() + '</span>' +
+                  '</div>' +
+                  '<div class="select-wrap">' +
+                    '<label for="filter-size" class="sr-only">ზომა</label>' +
+                    '<select id="filter-size" class="filter-select" data-filter="size">' + buildFilterOptionsHtml("size") + '</select>' +
+                    '<span class="select-chevron">' + chevronSvg() + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<button type="submit" class="btn-primary home-submit-btn">შემირჩიე</button>' +
+                hintHtml +
+              '</form>' +
+            '</div>' +
+          '</section>';
+      }
+
+      function renderProductCard(p, showColorOverride) {
+        var displayColor = showColorOverride && p.colors.indexOf(showColorOverride) !== -1
+          ? showColorOverride
+          : p.defaultColor;
+        return '' +
+          '<article class="product-card">' +
+            '<button type="button" class="product-media" data-open-product="' + p.id + '" aria-label="' + escapeHtml(p.name) + ' — დეტალების ნახვა">' +
+              renderSideBootSvg(p, displayColor) +
+            '</button>' +
+            '<div class="product-info">' +
+              '<button type="button" class="product-name" data-open-product="' + p.id + '">' + escapeHtml(p.name) + '</button>' +
+              '<span class="product-sep" aria-hidden="true">·</span>' +
+              '<span class="product-price">' + p.price + ' ₾</span>' +
+            '</div>' +
+            '<button type="button" class="btn-soft" data-open-product="' + p.id + '">ნახვა</button>' +
+          '</article>';
+      }
+
+      function renderCatalogPage() {
+        var items = getFilteredProducts();
+        var activeLabels = [];
+        if (state.filters.height) activeLabels.push("სიმაღლე: " + HEIGHT_META[state.filters.height]);
+        if (state.filters.color) activeLabels.push("ფერი: " + COLOR_META[state.filters.color].label);
+        if (state.filters.size) activeLabels.push("ზომა: " + state.filters.size);
+
+        var summaryHtml = activeLabels.length
+          ? '<p class="filter-summary">' +
+              '<span>' + activeLabels.join(" · ") + '</span>' +
+              '<span aria-hidden="true">·</span>' +
+              '<span>ნაპოვნია ' + items.length + '</span>' +
+              '<button type="button" class="btn-text" id="catalog-reset-filters">გასუფთავება</button>' +
+            '</p>'
+          : '<p class="filter-summary">ნაჩვენებია ყველა მოდელი (' + items.length + ')</p>';
+
+        var gridHtml = items.length
+          ? '<div class="product-grid">' +
+              items.map(function (p) { return renderProductCard(p, state.filters.color); }).join("") +
+            '</div>'
+          : '<div class="empty-state">' +
+              '<h2>მოდელი ვერ მოიძებნა</h2>' +
+              '<p>არჩეული ფილტრებით მუნბუთი არ არის ხელმისაწვდომი. სცადე სხვა კომბინაცია ან გაასუფთავე ფილტრები.</p>' +
+              '<button type="button" class="btn-primary" id="empty-reset-filters" style="min-height:48px; padding:12px 28px; font-size:15px;">ყველა მოდელის ჩვენება</button>' +
+            '</div>';
+
+        return '' +
+          '<section class="page-shell page-view" aria-labelledby="catalog-heading">' +
+            '<div class="catalog-head">' +
+              '<div>' +
+                '<h1 class="page-title" id="catalog-heading">შენთვის შერჩეული მოდელები</h1>' +
+                summaryHtml +
+              '</div>' +
+            '</div>' +
+            '<div class="catalog-controls" aria-label="კატალოგის ფილტრები">' +
+              '<div class="select-wrap">' +
+                '<label for="cat-filter-height" class="sr-only">სიმაღლე</label>' +
+                '<select id="cat-filter-height" class="filter-select" data-catalog-filter="height">' + buildFilterOptionsHtml("height") + '</select>' +
+                '<span class="select-chevron">' + chevronSvg() + '</span>' +
+              '</div>' +
+              '<div class="select-wrap">' +
+                '<label for="cat-filter-color" class="sr-only">ფერი</label>' +
+                '<select id="cat-filter-color" class="filter-select" data-catalog-filter="color">' + buildFilterOptionsHtml("color") + '</select>' +
+                '<span class="select-chevron">' + chevronSvg() + '</span>' +
+              '</div>' +
+              '<div class="select-wrap">' +
+                '<label for="cat-filter-size" class="sr-only">ზომა</label>' +
+                '<select id="cat-filter-size" class="filter-select" data-catalog-filter="size">' + buildFilterOptionsHtml("size") + '</select>' +
+                '<span class="select-chevron">' + chevronSvg() + '</span>' +
+              '</div>' +
+            '</div>' +
+            gridHtml +
+            '<div class="catalog-footer">' +
+              '<button type="button" class="btn-outline" data-nav="home">' + arrowLeftSvg() + '<span>უკან</span></button>' +
+            '</div>' +
+          '</section>';
+      }
+
+      function renderDetailsPage() {
+        var p = findProduct(state.selectedProductId) || PRODUCTS[0];
+        var activeColor = p.colors.indexOf(state.selectedColor) !== -1 ? state.selectedColor : p.defaultColor;
+        var mainSvg = state.selectedAngle === "front"
+          ? renderFrontPairSvg(p, activeColor)
+          : renderSideBootSvg(p, activeColor);
+
+        var colorBtns = p.colors.map(function (ck) {
+          var cm = COLOR_META[ck];
+          var isActive = ck === activeColor;
+          return '' +
+            '<button type="button" class="color-btn' + (isActive ? " active" : "") + '" data-pick-color="' + ck + '" aria-pressed="' + isActive + '">' +
+              '<span class="swatch-dot" style="background:' + cm.swatch + ';"></span>' +
+              '<span>' + cm.label + '</span>' +
+            '</button>';
+        }).join("");
+
+        var sizeBtns = ALL_SIZES.map(function (sz) {
+          var avail = p.sizes.indexOf(sz) !== -1;
+          var isActive = avail && sz === state.selectedSize;
+          return '' +
+            '<button type="button" class="size-btn' + (isActive ? " active" : "") + '" data-pick-size="' + sz + '"' +
+              (avail ? "" : " disabled") +
+              ' aria-pressed="' + isActive + '" aria-label="ზომა ' + sz + (avail ? "" : " — არ არის მარაგში") + '">' +
+              sz +
+            '</button>';
+        }).join("");
+
+        var related = PRODUCTS.filter(function (x) { return x.id !== p.id; }).slice(0, 3);
+
+        var addedBanner = state.justAdded
+          ? '<div class="added-notice" role="status">' +
+              '<span>დამატებულია კალათაში (' + COLOR_META[activeColor].label + ', ზომა ' + state.selectedSize + ')</span>' +
+              '<button type="button" data-nav="cart">კალათის ნახვა</button>' +
+            '</div>'
+          : "";
+
+        return '' +
+          '<section class="page-shell page-view" aria-labelledby="detail-heading">' +
+            '<div class="details-topbar">' +
+              '<button type="button" class="btn-outline" data-nav="catalog">' + arrowLeftSvg() + '<span>უკან კატალოგში</span></button>' +
+            '</div>' +
+            '<div class="details-layout">' +
+              '<div class="gallery-col">' +
+                '<div class="gallery-main">' + mainSvg + '</div>' +
+                '<div class="gallery-angles" role="group" aria-label="ხედის არჩევა">' +
+                  '<button type="button" class="angle-btn' + (state.selectedAngle === "side" ? " active" : "") + '" data-pick-angle="side" aria-pressed="' + (state.selectedAngle === "side") + '">' +
+                    '<span class="angle-thumb">' + renderSideBootSvg(p, activeColor) + '</span>' +
+                    '<span>გვერდიდან</span>' +
+                  '</button>' +
+                  '<button type="button" class="angle-btn' + (state.selectedAngle === "front" ? " active" : "") + '" data-pick-angle="front" aria-pressed="' + (state.selectedAngle === "front") + '">' +
+                    '<span class="angle-thumb">' + renderFrontPairSvg(p, activeColor) + '</span>' +
+                    '<span>წყვილი წინიდან</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="purchase-col">' +
+                '<div class="detail-kicker">' + HEIGHT_META[p.height] + ' ყელი · ზამთრის კოლექცია</div>' +
+                '<h1 class="detail-title" id="detail-heading">' + escapeHtml(p.name) + '</h1>' +
+                '<div class="detail-price">' + p.price + ' ₾</div>' +
+                '<p class="detail-desc">' + escapeHtml(p.desc) + '</p>' +
+
+                '<div class="option-block">' +
+                  '<div class="option-label">ფერი: <span>' + COLOR_META[activeColor].label + '</span></div>' +
+                  '<div class="color-options">' + colorBtns + '</div>' +
+                '</div>' +
+
+                '<div class="option-block">' +
+                  '<div class="option-label">ზომა: <span>' + state.selectedSize + '</span></div>' +
+                  '<div class="size-grid">' + sizeBtns + '</div>' +
+                '</div>' +
+
+                '<div class="buy-actions">' +
+                  '<div class="qty-stepper" role="group" aria-label="რაოდენობა">' +
+                    '<button type="button" class="qty-btn" id="detail-qty-minus" aria-label="შემცირება"' + (state.selectedQty <= 1 ? " disabled" : "") + '>−</button>' +
+                    '<span class="qty-val" id="detail-qty-val">' + state.selectedQty + '</span>' +
+                    '<button type="button" class="qty-btn" id="detail-qty-plus" aria-label="გაზრდა">+</button>' +
+                  '</div>' +
+                  '<button type="button" class="btn-primary" id="add-to-cart-btn">კალათაში დამატება</button>' +
+                '</div>' +
+
+                addedBanner +
+
+                '<div class="specs-list">' +
+                  '<div class="spec-row"><span class="spec-key">ყელის სიმაღლე</span><span class="spec-val">' + HEIGHT_META[p.height] + '</span></div>' +
+                  '<div class="spec-row"><span class="spec-key">ტემპერატურა</span><span class="spec-val">' + escapeHtml(p.temp) + '</span></div>' +
+                  '<div class="spec-row"><span class="spec-key">მასალა</span><span class="spec-val">' + escapeHtml(p.material) + '</span></div>' +
+                  '<div class="spec-row"><span class="spec-key">ძირი</span><span class="spec-val">' + escapeHtml(p.sole) + '</span></div>' +
+                  '<div class="spec-row"><span class="spec-key">მიწოდება</span><span class="spec-val">უფასო 200 ₾-დან</span></div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="related-section">' +
+              '<h2 class="section-subtitle">სხვა მოდელები</h2>' +
+              '<div class="product-grid">' +
+                related.map(function (r) { return renderProductCard(r, null); }).join("") +
+              '</div>' +
+            '</div>' +
+          '</section>';
+      }
+
+      function renderCartPage() {
+        if (state.orderReceipt) {
+          var r = state.orderReceipt;
+          var rRows = r.items.map(function (item) {
+            return '<div class="spec-row">' +
+              '<span class="spec-key">' + escapeHtml(item.name) + ' · ' + escapeHtml(item.colorLabel) + ', ზომა ' + item.size + ' × ' + item.qty + '</span>' +
+              '<span class="spec-val tabular">' + (item.price * item.qty) + ' ₾</span>' +
+            '</div>';
+          }).join("");
+
+          return '' +
+            '<section class="page-shell page-view" aria-labelledby="receipt-heading">' +
+              '<div class="receipt-card">' +
+                '<div class="receipt-icon" aria-hidden="true">' +
+                  '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' +
+                '</div>' +
+                '<h1 id="receipt-heading">შეკვეთა მიღებულია (დემო)</h1>' +
+                '<p>ეს არის საჩვენებელი შეკვეთის დასტური. გადახდა არ შესრულებულა და შეყვანილი მონაცემები არსად გაგზავნილა.</p>' +
+                '<div class="receipt-details">' +
+                  '<div class="spec-row"><span class="spec-key">შეკვეთის ნომერი</span><span class="spec-val tabular">' + escapeHtml(r.orderId) + '</span></div>' +
+                  '<div class="spec-row"><span class="spec-key">მიმღები</span><span class="spec-val">' + escapeHtml(r.fullName) + '</span></div>' +
+                  '<div class="spec-row"><span class="spec-key">ტელეფონი</span><span class="spec-val tabular">' + escapeHtml(r.phone) + '</span></div>' +
+                  '<div class="spec-row"><span class="spec-key">მისამართი</span><span class="spec-val">' + escapeHtml(r.city) + ', ' + escapeHtml(r.address) + '</span></div>' +
+                  rRows +
+                  '<div class="spec-row"><span class="spec-key">მიწოდება</span><span class="spec-val">' + (r.shipping === 0 ? "უფასო" : r.shipping + " ₾") + '</span></div>' +
+                  '<div class="spec-row"><span class="spec-key" style="font-weight:700; color:var(--text);">ჯამი</span><span class="spec-val tabular" style="font-size:18px; color:var(--accent);">' + r.total + ' ₾</span></div>' +
+                '</div>' +
+                '<div class="receipt-actions">' +
+                  '<button type="button" class="btn-primary" data-nav="catalog">კატალოგში დაბრუნება</button>' +
+                  '<button type="button" class="btn-outline" data-nav="home">მთავარი გვერდი</button>' +
+                '</div>' +
+              '</div>' +
+            '</section>';
+        }
+
+        var count = getCartCount();
+        if (state.cart.length === 0) {
+          return '' +
+            '<section class="page-shell page-view" aria-labelledby="cart-heading">' +
+              '<div class="cart-head">' +
+                '<h1 class="page-title" id="cart-heading">შენი კალათა</h1>' +
+              '</div>' +
+              '<div class="empty-state">' +
+                '<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#89a8bd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                  '<path d="M6 8h12l1.2 12.2a1.5 1.5 0 0 1-1.5 1.65H6.3a1.5 1.5 0 0 1-1.5-1.65L6 8Z"/>' +
+                  '<path d="M9 8V6a3 3 0 0 1 6 0v2"/>' +
+                '</svg>' +
+                '<h2>შენი კალათა ცარიელია</h2>' +
+                '<p>აირჩიე სასურველი მუნბუთი კატალოგიდან და დაამატე კალათაში.</p>' +
+                '<button type="button" class="btn-primary" data-nav="catalog" style="min-height:50px; padding:12px 32px; font-size:16px;">კატალოგში გადასვლა</button>' +
+              '</div>' +
+            '</section>';
+        }
+
+        var subtotal = getCartSubtotal();
+        var shipping = subtotal >= 200 ? 0 : 10;
+        var grandTotal = subtotal + shipping;
+
+        var itemsHtml = state.cart.map(function (item, idx) {
+          var p = findProduct(item.productId);
+          if (!p) return "";
+          var cm = COLOR_META[item.color] || COLOR_META[p.defaultColor];
+          return '' +
+            '<article class="cart-item">' +
+              '<button type="button" class="cart-thumb" data-open-product="' + p.id + '" aria-label="' + escapeHtml(p.name) + ' — ნახვა">' +
+                renderSideBootSvg(p, item.color) +
+              '</button>' +
+              '<div class="cart-item-info">' +
+                '<button type="button" class="cart-item-name" data-open-product="' + p.id + '">' + escapeHtml(p.name) + '</button>' +
+                '<div class="cart-item-meta">ფერი: ' + escapeHtml(cm.label) + ' · ზომა: ' + item.size + '</div>' +
+                '<div class="cart-item-controls">' +
+                  '<div class="qty-stepper" role="group" aria-label="რაოდენობის შეცვლა">' +
+                    '<button type="button" class="qty-btn" data-cart-dec="' + idx + '" aria-label="შემცირება">−</button>' +
+                    '<span class="qty-val">' + item.qty + '</span>' +
+                    '<button type="button" class="qty-btn" data-cart-inc="' + idx + '" aria-label="გაზრდა">+</button>' +
+                  '</div>' +
+                  '<button type="button" class="btn-remove" data-cart-remove="' + idx + '">' +
+                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                      '<polyline points="3 6 5 6 21 6"/>' +
+                      '<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>' +
+                      '<path d="M10 11v6M14 11v6"/>' +
+                      '<path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>' +
+                    '</svg>' +
+                    '<span>წაშლა</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="cart-item-price">' + (p.price * item.qty) + ' ₾</div>' +
+            '</article>';
+        }).join("");
+
+        var cities = ["თბილისი", "ბათუმი", "ქუთაისი", "რუსთავი", "გორი", "ზუგდიდი", "თელავი", "სხვა"];
+        var cityOptions = cities.map(function (ct) {
+          return '<option value="' + ct + '"' + (state.form.city === ct ? " selected" : "") + '>' + ct + '</option>';
+        }).join("");
+
+        var errs = state.formErrors;
+
+        return '' +
+          '<section class="page-shell page-view" aria-labelledby="cart-heading">' +
+            '<div class="cart-head">' +
+              '<h1 class="page-title" id="cart-heading">შენი კალათა</h1>' +
+              '<span class="cart-meta">' + count + ' ნივთი</span>' +
+            '</div>' +
+            '<div class="cart-layout">' +
+              '<div>' +
+                '<div class="cart-items">' + itemsHtml + '</div>' +
+                '<div style="margin-top:24px;">' +
+                  '<button type="button" class="btn-outline" data-nav="catalog">' + arrowLeftSvg() + '<span>შოპინგის გაგრძელება</span></button>' +
+                '</div>' +
+              '</div>' +
+
+              '<aside class="cart-summary-card" aria-label="შეკვეთის ჯამი და დემო ფორმა">' +
+                '<h2 class="summary-title">შეკვეთის ჯამი</h2>' +
+                '<div class="summary-lines">' +
+                  '<div class="summary-line"><span>პროდუქტები (' + count + ')</span><strong>' + subtotal + ' ₾</strong></div>' +
+                  '<div class="summary-line"><span>მიწოდება</span><strong>' + (shipping === 0 ? "უფასო" : shipping + " ₾") + '</strong></div>' +
+                  '<div class="summary-total"><span>სულ</span><span>' + grandTotal + ' ₾</span></div>' +
+                '</div>' +
+
+                '<p class="demo-note">დემო შეკვეთის ფორმა: გადახდა არ ხდება და მონაცემები არსად იგზავნება.</p>' +
+
+                '<form class="order-form" id="demo-order-form" novalidate>' +
+                  '<div class="field-group">' +
+                    '<label class="field-label" for="order-name">სახელი და გვარი</label>' +
+                    '<input class="field-input' + (errs.fullName ? " invalid" : "") + '" type="text" id="order-name" name="fullName" placeholder="მაგ: ნინო ბერიძე" value="' + escapeHtml(state.form.fullName) + '" autocomplete="off" />' +
+                    (errs.fullName ? '<span class="field-error">' + escapeHtml(errs.fullName) + '</span>' : "") +
+                  '</div>' +
+                  '<div class="field-group">' +
+                    '<label class="field-label" for="order-phone">ტელეფონის ნომერი</label>' +
+                    '<input class="field-input' + (errs.phone ? " invalid" : "") + '" type="tel" id="order-phone" name="phone" placeholder="5XX XX XX XX" value="' + escapeHtml(state.form.phone) + '" autocomplete="off" />' +
+                    (errs.phone ? '<span class="field-error">' + escapeHtml(errs.phone) + '</span>' : "") +
+                  '</div>' +
+                  '<div class="field-group">' +
+                    '<label class="field-label" for="order-city">ქალაქი</label>' +
+                    '<div class="select-wrap">' +
+                      '<select class="field-input" id="order-city" name="city" style="appearance:none; padding-right:38px;">' + cityOptions + '</select>' +
+                      '<span class="select-chevron" style="right:14px;">' + chevronSvg() + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="field-group">' +
+                    '<label class="field-label" for="order-address">მისამართი</label>' +
+                    '<input class="field-input' + (errs.address ? " invalid" : "") + '" type="text" id="order-address" name="address" placeholder="ქუჩა, კორპუსი, ბინა" value="' + escapeHtml(state.form.address) + '" autocomplete="off" />' +
+                    (errs.address ? '<span class="field-error">' + escapeHtml(errs.address) + '</span>' : "") +
+                  '</div>' +
+                  '<div class="field-group">' +
+                    '<label class="field-label" for="order-note">კომენტარი (არასავალდებულო)</label>' +
+                    '<textarea class="field-textarea" id="order-note" name="note" placeholder="მაგ: კურიერმა დამირეკოს მოსვლამდე">' + escapeHtml(state.form.note) + '</textarea>' +
+                  '</div>' +
+                  '<button type="submit" class="btn-primary">დემო შეკვეთის გაფორმება</button>' +
+                '</form>' +
+              '</aside>' +
+            '</div>' +
+          '</section>';
+      }
+
+      /* -----------------------------
+       * Main Render & Event Wiring
+       * ----------------------------- */
+      function render() {
+        updateHeader();
+        var app = document.getElementById("app");
+        if (!app) return;
+
+        if (state.page === "home") {
+          app.innerHTML = renderHomePage();
+        } else if (state.page === "catalog") {
+          app.innerHTML = renderCatalogPage();
+        } else if (state.page === "details") {
+          app.innerHTML = renderDetailsPage();
+        } else if (state.page === "cart") {
+          app.innerHTML = renderCartPage();
+        }
+
+        bindPageEvents();
+      }
+
+      function bindPageEvents() {
+        /* Product open triggers */
+        document.querySelectorAll("[data-open-product]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            navigate("details", { productId: el.getAttribute("data-open-product") });
+          });
+        });
+
+        /* Inline page nav buttons */
+        document.querySelectorAll("#app [data-nav]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            navigate(el.getAttribute("data-nav"));
+          });
+        });
+
+        /* Home filters */
+        document.querySelectorAll("[data-filter]").forEach(function (sel) {
+          sel.addEventListener("change", function () {
+            var key = sel.getAttribute("data-filter");
+            state.filters[key] = sel.value;
+            render();
+          });
+        });
+
+        var homeForm = document.getElementById("home-filter-form");
+        if (homeForm) {
+          homeForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            navigate("catalog");
+          });
+        }
+
+        var homeReset = document.getElementById("home-reset-filters");
+        if (homeReset) {
+          homeReset.addEventListener("click", function () {
+            state.filters = { height: "", color: "", size: "" };
+            render();
+          });
+        }
+
+        /* Catalog filters */
+        document.querySelectorAll("[data-catalog-filter]").forEach(function (sel) {
+          sel.addEventListener("change", function () {
+            var key = sel.getAttribute("data-catalog-filter");
+            state.filters[key] = sel.value;
+            render();
+          });
+        });
+
+        ["catalog-reset-filters", "empty-reset-filters"].forEach(function (btnId) {
+          var btn = document.getElementById(btnId);
+          if (btn) {
+            btn.addEventListener("click", function () {
+              state.filters = { height: "", color: "", size: "" };
+              render();
+            });
+          }
+        });
+
+        /* Detail controls */
+        document.querySelectorAll("[data-pick-color]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.selectedColor = btn.getAttribute("data-pick-color");
+            state.justAdded = false;
+            render();
+          });
+        });
+
+        document.querySelectorAll("[data-pick-size]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (btn.disabled) return;
+            state.selectedSize = Number(btn.getAttribute("data-pick-size"));
+            state.justAdded = false;
+            render();
+          });
+        });
+
+        document.querySelectorAll("[data-pick-angle]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.selectedAngle = btn.getAttribute("data-pick-angle");
+            render();
+          });
+        });
+
+        var qMinus = document.getElementById("detail-qty-minus");
+        var qPlus = document.getElementById("detail-qty-plus");
+        if (qMinus) {
+          qMinus.addEventListener("click", function () {
+            if (state.selectedQty > 1) {
+              state.selectedQty -= 1;
+              render();
+            }
+          });
+        }
+        if (qPlus) {
+          qPlus.addEventListener("click", function () {
+            if (state.selectedQty < 10) {
+              state.selectedQty += 1;
+              render();
+            }
+          });
+        }
+
+        var addBtn = document.getElementById("add-to-cart-btn");
+        if (addBtn) {
+          addBtn.addEventListener("click", function () {
+            var p = findProduct(state.selectedProductId);
+            if (!p) return;
+            var existing = null;
+            for (var i = 0; i < state.cart.length; i++) {
+              var cItem = state.cart[i];
+              if (cItem.productId === p.id && cItem.color === state.selectedColor && cItem.size === state.selectedSize) {
+                existing = cItem;
+                break;
+              }
+            }
+            if (existing) {
+              existing.qty += state.selectedQty;
+            } else {
+              state.cart.push({
+                productId: p.id,
+                color: state.selectedColor,
+                size: state.selectedSize,
+                qty: state.selectedQty
+              });
+            }
+            saveCart();
+            state.justAdded = true;
+            showToast(p.name + " დაემატა კალათაში");
+            render();
+          });
+        }
+
+        /* Cart controls */
+        document.querySelectorAll("[data-cart-dec]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = Number(btn.getAttribute("data-cart-dec"));
+            if (!state.cart[idx]) return;
+            if (state.cart[idx].qty > 1) {
+              state.cart[idx].qty -= 1;
+            } else {
+              state.cart.splice(idx, 1);
+            }
+            saveCart();
+            render();
+          });
+        });
+
+        document.querySelectorAll("[data-cart-inc]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = Number(btn.getAttribute("data-cart-inc"));
+            if (!state.cart[idx]) return;
+            state.cart[idx].qty += 1;
+            saveCart();
+            render();
+          });
+        });
+
+        document.querySelectorAll("[data-cart-remove]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = Number(btn.getAttribute("data-cart-remove"));
+            if (!state.cart[idx]) return;
+            var prod = findProduct(state.cart[idx].productId);
+            state.cart.splice(idx, 1);
+            saveCart();
+            showToast((prod ? prod.name : "ნივთი") + " წაიშალა კალათიდან");
+            render();
+          });
+        });
+
+        /* Demo order form state sync & submission */
+        var orderForm = document.getElementById("demo-order-form");
+        if (orderForm) {
+          ["fullName", "phone", "city", "address", "note"].forEach(function (fieldName) {
+            var input = orderForm.elements[fieldName];
+            if (!input) return;
+            input.addEventListener("input", function () {
+              state.form[fieldName] = input.value;
+              if (state.formErrors[fieldName]) {
+                delete state.formErrors[fieldName];
+                input.classList.remove("invalid");
+                var errEl = input.parentElement.querySelector(".field-error");
+                if (errEl) errEl.remove();
+              }
+            });
+            input.addEventListener("change", function () {
+              state.form[fieldName] = input.value;
+            });
+          });
+
+          orderForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var errs = {};
+            var nameVal = state.form.fullName.trim();
+            var phoneVal = state.form.phone.trim();
+            var addrVal = state.form.address.trim();
+
+            if (nameVal.length < 2) {
+              errs.fullName = "გთხოვთ მიუთითოთ სახელი და გვარი.";
+            }
+            var digitsOnly = phoneVal.replace(/\D/g, "");
+            if (digitsOnly.length < 7) {
+              errs.phone = "გთხოვთ მიუთითოთ სწორი ტელეფონის ნომერი.";
+            }
+            if (addrVal.length < 4) {
+              errs.address = "გთხოვთ მიუთითოთ მიწოდების მისამართი.";
+            }
+
+            state.formErrors = errs;
+            if (Object.keys(errs).length > 0) {
+              render();
+              return;
+            }
+
+            var subtotal = getCartSubtotal();
+            var shipping = subtotal >= 200 ? 0 : 10;
+            var receiptItems = state.cart.map(function (item) {
+              var p = findProduct(item.productId);
+              return {
+                name: p ? p.name : "",
+                price: p ? p.price : 0,
+                colorLabel: (COLOR_META[item.color] || {}).label || "",
+                size: item.size,
+                qty: item.qty
+              };
+            });
+
+            state.orderReceipt = {
+              orderId: "#TN-" + (1000 + Math.floor(Math.random() * 9000)),
+              fullName: nameVal,
+              phone: phoneVal,
+              city: state.form.city,
+              address: addrVal,
+              items: receiptItems,
+              shipping: shipping,
+              total: subtotal + shipping
+            };
+
+            state.cart = [];
+            saveCart();
+            state.form = {
+              fullName: "",
+              phone: "",
+              city: "თბილისი",
+              address: "",
+              note: ""
+            };
+            state.formErrors = {};
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+      }
+
+      /* Global header, drawer, footer wiring */
+      document.querySelectorAll(".site-header [data-nav], .mobile-drawer [data-nav], .site-footer [data-nav]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          navigate(btn.getAttribute("data-nav"));
+        });
+      });
+
+      var mOpen = document.getElementById("mobile-menu-open");
+      var mClose = document.getElementById("mobile-menu-close");
+      var mBackdrop = document.getElementById("mobile-menu-backdrop");
+      if (mOpen) mOpen.addEventListener("click", openMobileMenu);
+      if (mClose) mClose.addEventListener("click", closeMobileMenu);
+      if (mBackdrop) mBackdrop.addEventListener("click", closeMobileMenu);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeMobileMenu();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "თოვლნაბიჯი — მუნბუთების შერჩევა",
+  "description": "მუნბუთების შერჩევისა და კალათის ვებგვერდი ქართულ ენაზე, inline SVG ილუსტრაციებით.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
